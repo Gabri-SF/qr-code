@@ -22,6 +22,9 @@ function renderIconPicker() {
   }
 }
 
+// Schemes that can run code or point at local files when scanned.
+const BLOCKED_SCHEMES = ['javascript:', 'data:', 'vbscript:', 'file:'];
+
 // Adds https:// when the scheme is missing. Returns null if it is not a usable URL.
 function normalizeUrl(value) {
   const text = value.trim();
@@ -30,8 +33,7 @@ function normalizeUrl(value) {
   const hasScheme = /^[a-z][a-z0-9+.-]*:(?!\d)/i.test(text);
   const candidate = hasScheme ? text : `https://${text}`;
   try {
-    new URL(candidate);
-    return candidate;
+    return BLOCKED_SCHEMES.includes(new URL(candidate).protocol) ? null : candidate;
   } catch {
     return null;
   }
