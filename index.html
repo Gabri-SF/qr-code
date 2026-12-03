@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR Code Generator</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h1>QR Code Generator</h1>
+
+  <form id="form" novalidate>
+    <label for="url">URL</label>
+    <input id="url" type="url" placeholder="https://example.com" autocomplete="url" aria-describedby="error">
+    <p id="error" role="alert"></p>
+
+    <fieldset>
+      <legend>Icon</legend>
+      <div id="icons"></div>
+    </fieldset>
+
+    <button type="submit">Generate</button>
+  </form>
+
+  <section id="result" hidden>
+    <img id="preview" alt="Generated QR code">
+    <p id="encoded"></p>
+    <button type="button" id="download-png">Download PNG</button>
+    <button type="button" id="download-svg">Download SVG</button>
+  </section>
+
+  <script src="vendor/qrcode.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/qr-svg.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
