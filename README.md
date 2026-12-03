@@ -4,10 +4,6 @@ Static QR code generator with an optional icon in the center. Runs entirely in t
 
 Open `index.html` to run it locally.
 
-## GitHub Pages
-
-In **Settings → Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`.
-
 ## Icons
 
 Icons are defined in `js/icons.js` as the inner markup of a `0 0 24 24` SVG.
